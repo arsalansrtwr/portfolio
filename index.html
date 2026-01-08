@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= Navigation Bar ================= -->
+<nav>
+    <div class="nav-container">
+        <h2 class="logo">Portfolio</h2>
+        <ul>
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#academic">Academics</a></li>
+            <li><a href="#cv">CV</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button class="theme-btn" onclick="toggleTheme()">☀️</button></li>
+        </ul>
+    </div>
+</nav>
+
+<header id="profile">
+  <div class="profile-background">
+    <div class="profile-container">
+      <div class="profile-image-card">
+        <div class="profile-photo-ring">
+          <img src="profilePhoto.jpg" alt="Profile Picture" class="profile-photo">
+        </div>
+      </div>
+      <div class="profile-text-card">
+        <h1>Arsalan Khan</h1>
+        <p class="reg">SE-5120431</p>
+        <p class="bio">
+          Software Engineering student with strong interest in modern web development and UI design.
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="About" class="container">
+    <h1>About Me</h1>
+    <p>
+        My name is <strong>Arsalan Khan</strong>, and I am currently enrolled in the <strong>1st semester</strong> of the <strong>BSc Software Engineering</strong> program. My registration number is <strong>5120431</strong>. 
+    </p>
+</section>
+
+<section id="academic" class="container">
+    <h1>Academic Background</h1>
+    <div class="search-wrapper">
+        <input type="text" id="search" placeholder="Search academic record..." onkeyup="filterTable()">
+        <button class="search-btn">Search</button>
+    </div>
+    <div class="academic-table-container">
+        <table id="academicTable">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0)">Level</th>
+                    <th onclick="sortTable(1)">Institute</th>
+                    <th onclick="sortTable(2)">Year</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Primary</td><td>Scientech public school</td><td>2011-19</td></tr>
+                <tr><td>Matric</td><td>SPS School & College</td><td>2019-23</td></tr>
+                <tr><td>Intermediate</td><td>SPS School & College</td><td>2023-25</td></tr>
+                <tr><td>BS Software Engineering</td><td>UET Abbottabad</td><td>2025-present</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="cv" class="container" style="position: relative; min-height: 80vh;">
+    <h1>Curriculum Vitae</h1>
+    <button id="toggleCVBtn" class="primary-btn">Open CV</button>
+    <img id="cvImage" src="CVVV.jpg" alt="Curriculum Vitae" 
+         style="width:100%; height:0; display:none; object-fit: contain; margin-top: 20px;">
+</section>
+
+<section id="skills" class="container">
+    <h1>Skills</h1>
+    <!-- Skills content here -->
+</section>
+
+<section id="projects" class="container">
+    <h1>Projects</h1>
+    <div class="projects-grid">
+        <div class="project-card">
+            <h3>Personal Portfolio Website</h3>
+            <p>A responsive portfolio website developed using HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="project-card">
+            <h3>Patient Health Monitoring System</h3>
+            <p>A C-based project that manages patient data and analyzes vital signs.</p>
+        </div>
+        <div class="project-card">
+            <h3>JavaScript Mini Projects</h3>
+            <p>Small interactive apps including form validation, theme switching, and table filtering.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="container">
+    <h1>Contact Me</h1>
+    <form class="contact-form" onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Email Address">
+        <textarea id="message" placeholder="Your Message"></textarea>
+        <button class="primary-btn" type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2025 Your Name | ICT OEL Project</p>
+    <div class="social-icons">
+        <a href="#" target="_blank"><img src="facebook.png" alt="Facebook" class="social-icon"></a>
+        <a href="#" target="_blank"><img src="instagram.png" alt="Instagram" class="social-icon"></a>
+        <a href="#" target="_blank"><img src="pinterest.png" alt="Pinterest" class="social-icon"></a>
+    </div>
+</footer>
+
+<script>
+    // ================= CV TOGGLE =================
+    const button = document.getElementById('toggleCVBtn');
+    const cvImage = document.getElementById('cvImage');
+
+    button.addEventListener('click', () => {
+        if(cvImage.style.display === 'none' || cvImage.style.display === '') {
+            cvImage.style.display = 'block';
+            cvImage.style.height = '80vh';
+            button.textContent = 'Close CV';
+        } else {
+            cvImage.style.display = 'none';
+            cvImage.style.height = '0';
+            button.textContent = 'Open CV';
+        }
+    });
+
+    // ================= THEME TOGGLE =================
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.querySelector('.theme-btn');
+
+        body.classList.toggle('dark');
+
+        if (body.classList.contains('dark')) {
+            btn.textContent = '🌙'; // Moon for dark mode
+        } else {
+            btn.textContent = '☀️'; // Sun for light mode
+        }
+    }
+</script>
+
+</body>
+</html>
